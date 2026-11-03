@@ -11,3 +11,7 @@ A claim that work is done carries these seven lines.
 7. Undo fails again.
 
 Calibrate the oracle on a known-good and a known-bad before trusting it.
+
+## State claims
+
+A claim that an outside object is in a state, such as ready, merged, approved, or open, carries the value a read returned in the same turn, with the object's link. The read names each field that makes the state true, such as the author and the merge state of a pull request. A read from an earlier turn does not support a state claim now.
