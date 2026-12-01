@@ -312,15 +312,19 @@ def test_should_size_options_against_the_gap_before_offering_a_choice() -> None:
     assert "options the user can take together" in goal
     assert "keep working on larger routes" in goal
     assert "9. " not in goal
-    all_pointers = {
-        "SKILL.md": "Run steps 5 to 8 of [unreasonable goal](playbooks/unreasonable-goal.md)",
-        "playbooks/full-run.md": "run steps 5 to 8 of `playbooks/unreasonable-goal.md`",
-        "references/report.md": "runs steps 5 to 8 of [unreasonable goal](../playbooks/unreasonable-goal.md)",
+    all_pointer_lines = {
+        "SKILL.md": "- You are about to offer the user a next step or a choice. "
+        "Run steps 5 to 8 of [unreasonable goal](playbooks/unreasonable-goal.md).",
+        "playbooks/full-run.md": "8. Before you offer the user a next step or a choice, "
+        "run steps 5 to 8 of `playbooks/unreasonable-goal.md`.",
+        "references/report.md": "A report that offers a next step or a choice runs steps 5 to 8 of "
+        "[unreasonable goal](../playbooks/unreasonable-goal.md) first. Each option states what it "
+        "closes: its share of the gap, or for a pass/fail target, whether the check passes and "
+        "which blockers stay.",
     }
-    for each_path, each_pointer in all_pointers.items():
+    for each_path, each_line in all_pointer_lines.items():
         text = (mode / each_path).read_text(encoding="utf-8")
-        pointer_line = next(line for line in text.splitlines() if each_pointer in line)
-        assert "next step or a choice" in pointer_line, each_path
+        assert each_line in text.splitlines(), each_path
 
 
 def test_should_name_only_shipped_skills_in_model_roles() -> None:
