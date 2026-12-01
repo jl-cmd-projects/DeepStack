@@ -302,6 +302,18 @@ def test_should_run_every_axis_on_a_first_task() -> None:
     assert "references/trust-card.md" in full_run
 
 
+def test_should_size_options_against_the_gap_before_offering_a_choice() -> None:
+    mode = _PLUGIN / "skills" / "deepstack-mode"
+    goal = (mode / "playbooks" / "unreasonable-goal.md").read_text(encoding="utf-8")
+    assert "already has in motion" in goal
+    assert "share of the gap" in goal
+    assert "keep working on larger routes" in goal
+    for each_path in ("SKILL.md", "playbooks/full-run.md", "references/report.md"):
+        text = (mode / each_path).read_text(encoding="utf-8")
+        assert "unreasonable-goal.md" in text, each_path
+        assert "next step or a choice" in text, each_path
+
+
 def test_should_name_only_shipped_skills_in_model_roles() -> None:
     roles = json.loads((_PLUGIN / "models.json").read_text(encoding="utf-8"))["roles"]
     shipped = {each.name for each in (_PLUGIN / "skills").iterdir() if each.is_dir()}

@@ -21,6 +21,7 @@ Skip when the text is thanks or a yes/no or a status line, when it is another sl
 - The task should be done the way a top person in the field would do it. Open [depth](playbooks/depth.md).
 - The noun is hiding other fields. Open [range](playbooks/range.md).
 - A claim that the work is done. Open [trust-card](references/trust-card.md) and [outside-judge](playbooks/outside-judge.md).
+- You are about to offer the user a next step or a choice. Run steps 5 to 7 of [unreasonable goal](playbooks/unreasonable-goal.md).
 - The work is stuck. Open [stuck](references/stuck.md).
 - A new rule, hook, or skill. Open [archive-trigger](references/archive-trigger.md).
 - A search before a build. Open [search](references/search.md).

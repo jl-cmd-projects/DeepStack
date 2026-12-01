@@ -4,3 +4,6 @@
 2. Tell the worker the target can be met.
 3. If the worker calls the target impossible, say again that it can be solved, and continue.
 4. Keep the outside judge. A hard target still needs a grader that is not the worker.
+5. Before you offer the user a next step or a choice, read what the user already has in motion for this outcome: their records, plans, schedules, and routines. Offer no option that repeats it.
+6. Size each option against the hard target, in the target's unit. State the share of the gap each option closes.
+7. When the options together close less than the gap, say so and keep working on larger routes. Offer the choice only when the listed options can reach the target, or when you state plainly what share stays open.
