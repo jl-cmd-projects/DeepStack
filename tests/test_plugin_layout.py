@@ -305,13 +305,22 @@ def test_should_run_every_axis_on_a_first_task() -> None:
 def test_should_size_options_against_the_gap_before_offering_a_choice() -> None:
     mode = _PLUGIN / "skills" / "deepstack-mode"
     goal = (mode / "playbooks" / "unreasonable-goal.md").read_text(encoding="utf-8")
+    assert "5. Before you offer the user a next step or a choice" in goal
     assert "already has in motion" in goal
     assert "share of the gap" in goal
+    assert "For a pass/fail target" in goal
+    assert "options the user can take together" in goal
     assert "keep working on larger routes" in goal
-    for each_path in ("SKILL.md", "playbooks/full-run.md", "references/report.md"):
+    assert "9. " not in goal
+    all_pointers = {
+        "SKILL.md": "Run steps 5 to 8 of [unreasonable goal](playbooks/unreasonable-goal.md)",
+        "playbooks/full-run.md": "run steps 5 to 8 of `playbooks/unreasonable-goal.md`",
+        "references/report.md": "runs steps 5 to 8 of [unreasonable goal](../playbooks/unreasonable-goal.md)",
+    }
+    for each_path, each_pointer in all_pointers.items():
         text = (mode / each_path).read_text(encoding="utf-8")
-        assert "unreasonable-goal.md" in text, each_path
-        assert "next step or a choice" in text, each_path
+        pointer_line = next(line for line in text.splitlines() if each_pointer in line)
+        assert "next step or a choice" in pointer_line, each_path
 
 
 def test_should_name_only_shipped_skills_in_model_roles() -> None:
