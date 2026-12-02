@@ -302,6 +302,29 @@ def test_should_run_every_axis_on_a_first_task() -> None:
     assert "references/trust-card.md" in full_run
 
 
+def test_should_size_options_against_the_gap_before_offering_a_choice() -> None:
+    mode = _PLUGIN / "skills" / "deepstack-mode"
+    goal = (mode / "playbooks" / "unreasonable-goal.md").read_text(encoding="utf-8")
+    assert "5. Before you offer the user a next step or a choice" in goal
+    assert "already has in motion" in goal
+    assert "share of the gap" in goal
+    assert "For a pass/fail target" in goal
+    assert "options the user can take together" in goal
+    assert "keep working on larger routes" in goal
+    assert "9. " not in goal
+    all_pointer_lines = {
+        "SKILL.md": "- You are about to offer the user a next step or a choice. "
+        "Run steps 5 to 8 of [unreasonable goal](playbooks/unreasonable-goal.md).",
+        "playbooks/full-run.md": "8. Before you offer the user a next step or a choice, "
+        "run steps 5 to 8 of `playbooks/unreasonable-goal.md`.",
+        "references/report.md": "A report that offers a next step or a choice runs steps 5 to 8 of "
+        "[unreasonable goal](../playbooks/unreasonable-goal.md) first.",
+    }
+    for each_path, each_line in all_pointer_lines.items():
+        text = (mode / each_path).read_text(encoding="utf-8")
+        assert each_line in text.splitlines(), each_path
+
+
 def test_should_name_only_shipped_skills_in_model_roles() -> None:
     roles = json.loads((_PLUGIN / "models.json").read_text(encoding="utf-8"))["roles"]
     shipped = {each.name for each in (_PLUGIN / "skills").iterdir() if each.is_dir()}
